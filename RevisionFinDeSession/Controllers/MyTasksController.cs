@@ -18,13 +18,15 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.ToListAsync();
+            var myTasks = await _context.MyTasks.Include(t => t.Project).ToListAsync();
             return View(myTasks);
         }
 
         // GET: Taches/Create
         public IActionResult Create()
         {
+            var Projets = _context.Projects.ToList();
+            ViewBag.Liste = new SelectList(Projets, "Id", "Name");
             return View();
         }
 
@@ -41,6 +43,8 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            var Projets = _context.Projects.ToList();
+            ViewBag.Liste = new SelectList(Projets, "Id", "Name");
             return View(tache);
         }
 
@@ -49,7 +53,7 @@ namespace RevisionFinDeSession.Controllers
             return _context.MyTasks.Any(e => e.Id == id);
         }
 
-        // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult
+        // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult 
         
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
         

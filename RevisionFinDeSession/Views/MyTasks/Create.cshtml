@@ -23,6 +23,13 @@
                 <span asp-validation-for="Comments" class="text-danger"></span>
             </div>
             <div class="form-group">
+                <label asp-for="ProjectId" class="control-label">Projet</label>
+                <select asp-for="ProjectId" class="form-control" asp-items="@(ViewBag.Liste as SelectList)">
+                    <option value="">Sélectionnez un projet</option>
+                </select>
+            </div>
+            <span asp-validation-for="ProjectId" class="text-danger"></span> @* Verifie si le projet est selectionné sinon erreur *@
+            <div class="form-group">
                 <input type="submit" value="@Locals["Create"]" class="btn btn-primary" />
             </div>
         </form>

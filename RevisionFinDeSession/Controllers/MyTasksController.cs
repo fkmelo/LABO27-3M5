@@ -18,7 +18,9 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.Include(t => t.Project).ToListAsync();
+            var myTasks = await _context.MyTasks.Include(t => t.Project).ToListAsync(); // -> tu peux faire project.Name pour accéder au nom du projet associé à chaque tâche
+
+
             return View(myTasks);
         }
 
@@ -54,7 +56,17 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult 
-        
+        public async Task<IActionResult> Complete(int id)
+        {
+            var task = await _context.MyTasks.FindAsync(id);
+            if (task == null)
+            {
+                return NotFound("Could not find zombie with id: " + id);
+            }
+            task.CompletionDate = DateTime.Now;
+            await _context.SaveChangesAsync();
+            return Json(task);
+        }
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
         
         

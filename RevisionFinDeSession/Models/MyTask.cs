@@ -12,14 +12,18 @@ namespace RevisionFinDeSession.Models
         [Key]
         public int Id { get; set; }
 
-        [StringLength(64, MinimumLength = 4)]
+        [Display(Name = "Name")]
+        [StringLength(64, MinimumLength = 4, ErrorMessage = "ErreurNom")]
         public string Name { get; set; }
-        [StringLength(1024, MinimumLength = 10)]
+
+        [Display(Name = "Comments")]
+        [Required(ErrorMessage = "ErreurComments")]
+        [StringLength(1024, MinimumLength = 10, ErrorMessage = "ErreurCommentsLengthErreurCommentsLength")]
         public string Comments { get; set; }
         public DateTime? CompletionDate { get; set; }
 
         [ForeignKey("Project")]
-        [Required(ErrorMessage = "Vous devez choisir un projet.")]
+        [Display(Name = "Project")]
         public int ProjectId { get; set; }
 
         [ValidateNever]

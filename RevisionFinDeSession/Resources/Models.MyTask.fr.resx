@@ -123,6 +123,15 @@
   <data name="CompletionDate" xml:space="preserve">
     <value>Complétée le</value>
   </data>
+  <data name="ErreurComments" xml:space="preserve">
+    <value>Le champ Commentaires est requis</value>
+  </data>
+  <data name="ErreurCommentsLength" xml:space="preserve">
+    <value>Les commentaires on un min/max de 10/1024 caracteres</value>
+  </data>
+  <data name="ErreurNom" xml:space="preserve">
+    <value>Le nom doit contenir entre 4 et 64 caracteres</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Nom</value>
   </data>

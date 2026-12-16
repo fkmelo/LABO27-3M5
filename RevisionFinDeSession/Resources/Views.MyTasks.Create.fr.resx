@@ -123,6 +123,9 @@
   <data name="Create" xml:space="preserve">
     <value>Créer</value>
   </data>
+  <data name="SelectProject" xml:space="preserve">
+    <value>Selectionner un projet</value>
+  </data>
   <data name="Task" xml:space="preserve">
     <value>Tâche</value>
   </data>
